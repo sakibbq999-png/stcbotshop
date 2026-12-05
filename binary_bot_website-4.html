@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STC BOT SHOP | Custom Auto Bot & SS Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(18, 10, 10, 0.92);
+            --primary: #c41e3a;
+            --primary-dim: #9b1b30;
+            --secondary: #ff2e4d;
+            --accent: #d4af37;
+            --success: #00e676;
+            --warning: #ffb347;
+            --text: #f8f5f0;
+            --text-dim: #b0a8a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(196, 30, 58, 0.4);
+            --shadow-neon: 0 0 30px rgba(196, 30, 58, 0.45), 0 0 60px rgba(196, 30, 58, 0.2);
+            --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.5);
+            --gold-glow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 10% 20%, rgba(196, 30, 58, 0.22) 0%, transparent 45%),
+                radial-gradient(ellipse at 90% 80%, rgba(155, 27, 48, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 40%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
+                var(--bg-dark);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(196, 30, 58, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(196, 30, 58, 0.035) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-area:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #c41e3a, #d4af37);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #fff;
+            box-shadow: var(--shadow-neon), var(--gold-glow);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            background: linear-gradient(90deg, #c41e3a, #d4af37, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .contact-owner-link {
+            color: var(--accent) !important;
+            font-weight: 700 !important;
+        }
+
+        .contact-owner-link:hover {
+            color: #fff !important;
+        }
+
+        /* User Balance Box */
+        .user-balance {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            background: linear-gradient(135deg, rgba(227, 28, 37, 0.2), rgba(0,0,0,0.4));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.4rem 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 90px;
+        }
+
+        .user-balance:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-neon);
+            transform: scale(1.03);
+        }
+
+        .balance-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .balance-amount {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .hero-badge span {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #d4af37 40%, #c41e3a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(196, 30, 58, 0.4));
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            max-width: 650px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1rem 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c41e3a 0%, #9b1b30 50%, #c41e3a 100%);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 45px rgba(196, 30, 58, 0.65), 0 0 25px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+            background: linear-gradient(135deg, #e02540 0%, #c41e3a 50%, #e02540 100%);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--glass);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(196, 30, 58, 0.15);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #d4af37, #c41e3a);
+            color: #111;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+            font-weight: 700;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #00cc6a);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 4rem auto 0;
+            padding: 0 1rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #c41e3a, #d4af37);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-neon), var(--shadow-3d);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(123,44,191,0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        /* Form Section */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(25px);
+            box-shadow: var(--shadow-3d), var(--shadow-neon);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,240,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #c41e3a, #d4af37, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-header p {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label span {
+            color: var(--accent);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(227, 28, 37, 0.25);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(227, 28, 37, 0.18), var(--shadow-neon);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-dim);
+            opacity: 0.7;
+        }
+
+        /* Logo Upload */
+        .logo-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.4);
+            border: 2px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-preview:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-preview .placeholder {
+            font-size: 2.5rem;
+            color: var(--text-dim);
+        }
+
+        .logo-preview input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Product Selection */
+        .product-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .product-option {
+            position: relative;
+        }
+
+        .product-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .product-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.5rem 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(227, 28, 37, 0.2);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .product-option input:checked + label {
+            border-color: var(--primary);
+            background: rgba(227, 28, 37, 0.12);
+            box-shadow: var(--shadow-neon);
+            transform: scale(1.03);
+        }
+
+        .product-option label:hover {
+            border-color: var(--primary);
+        }
+
+        .product-icon {
+            font-size: 2.2rem;
+        }
+
+        .product-name {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .product-price {
+            margin-top: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--accent);
+        }
+
+        .product-price small {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        /* Deposit Section */
+        .deposit-info {
+            background: linear-gradient(135deg, rgba(255, 170, 0, 0.1), rgba(255, 46, 99, 0.1));
+            border: 1px solid rgba(255, 170, 0, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .deposit-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--warning);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .deposit-info p {
+            color: var(--text-dim);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .payment-address {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-address code {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.95rem;
+            color: var(--primary);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(227, 28, 37, 0.15);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-pending {
+            background: rgba(255, 170, 0, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 170, 0, 0.3);
+        }
+
+        .status-approved {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .status-none {
+            background: rgba(255, 46, 99, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(255, 46, 99, 0.3);
+        }
+
+        /* Order Status Card */
+        .status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--text);
+            font-weight: 600;
+            box-shadow: var(--shadow-3d), var(--shadow-neon);
+            backdrop-filter: blur(20px);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 9999;
+            max-width: 350px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast.error {
+            border-color: var(--accent);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(0,0,0,0.2);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(227, 28, 37, 0.15);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.7rem 0.8rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .user-balance {
+                padding: 0.3rem 0.7rem;
+                min-width: 70px;
+            }
+
+            .balance-amount {
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .product-select {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .payment-address {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-area" onclick="showSection('home')">
+            <div class="logo-icon">STC</div>
+            <div class="logo-text">STC BOT SHOP</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-section="home" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" data-section="order" onclick="showSection('order')">Order Bot</a></li>
+            <li><a href="#" data-section="deposit" onclick="showSection('deposit')">Deposit</a></li>
+            <li><a href="https://t.me/ownerstcsakib" target="_blank" rel="noopener" class="contact-owner-link">Contact Owner</a></li>
+        </ul>
+        <div class="user-balance" id="userBalanceBox" onclick="showSection('deposit')" title="ডিপোজিট সেকশনে যান">
+            <span class="balance-label">Balance</span>
+            <span class="balance-amount" id="balanceAmount">৳0</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-badge">
+                    <span></span>
+                    Premium Custom Trading Tools
+                </div>
+                <h1>STC BOT SHOP<br>Auto Bot & SS Analyzer</h1>
+                <p>
+                    আপনার নিজের লোগো ও নাম দিয়ে পেশাদার <strong style="color: #d4af37;">Binary Auto Bot</strong> 
+                    অথবা <strong style="color: #d4af37;">SS Analyzer</strong> বানিয়ে নিন। 
+                    মাত্র <strong style="color: #c41e3a;">৫০% অ্যাডভান্স</strong> দিয়ে অর্ডার শুরু করুন — আজই!
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn btn-primary" onclick="showSection('order')">
+                        🚀 এখনই অর্ডার করুন
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('deposit')">
+                        💰 ডিপোজিট করুন
+                    </button>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Custom Auto Bot</h3>
+                        <p>আপনার লোগো ও নাম সহ সম্পূর্ণ কাস্টমাইজড Binary Auto Trading Bot।</p>
+                        <p style="margin-top: 0.8rem; font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--accent); font-size: 1.2rem;">৳300 <small style="color: var(--text-dim); font-size: 0.75rem;">(50% Advance)</small></p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>SS Analyzer</h3>
+                        <p>স্ক্রিনশট অ্যানালাইজার টুল — চার্ট অ্যানালাইসিস ও সিগন্যাল জেনারেশন।</p>
+                        <p style="margin-top: 0.8rem; font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--accent); font-size: 1.2rem;">৳100 <small style="color: var(--text-dim); font-size: 0.75rem;">(50% Advance)</small></p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Fast Delivery</h3>
+                        <p>৫০% অ্যাডভান্স পেমেন্ট কনফার্ম হওয়ার পর দ্রুত ডেলিভারি। টেলিগ্রামের মাধ্যমে রিয়েল-টাইম আপডেট।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDER SECTION -->
+        <section id="order" class="section">
+            <div class="form-container">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h2>🛠️ Custom Order</h2>
+                        <p>Catbox লিংক, নাম ও প্রোডাক্ট সিলেক্ট করে অর্ডার সাবমিট করুন</p>
+                    </div>
+
+                    <div id="orderStatus" class="status-card" style="display: none;">
+                        <!-- Dynamic status -->
+                    </div>
+
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label>আপনার লোগো / ছবির লিংক <span>*</span></label>
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <a href="https://catbox.moe" target="_blank" rel="noopener" class="btn btn-secondary" style="text-align: center; text-decoration: none; width: 100%;">
+                                    📤 Catbox.moe এ ছবি আপলোড করুন
+                                </a>
+                                <input type="url" id="logoLink" class="form-control" placeholder="Catbox থেকে পাওয়া ছবির লিংক পেস্ট করুন (https://...)" required>
+                                <small style="color: var(--text-dim); font-size: 0.85rem;">
+                                    ১. উপরের বাটনে ক্লিক করে catbox.moe তে যান → ২. ছবি আপলোড করুন → ৩. লিংক কপি করে এখানে পেস্ট করুন
+                                </small>
+                                <div id="logoLinkPreview" style="display: none; margin-top: 0.5rem;">
+                                    <img id="logoPreviewImg" src="" alt="Logo Preview" style="max-width: 120px; max-height: 120px; border-radius: 12px; border: 1px solid var(--border);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userName">আপনার নাম / ব্র্যান্ড নাম <span>*</span></label>
+                            <input type="text" id="userName" class="form-control" placeholder="যেমন: Alpha Trader, ProSignal..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>প্রোডাক্ট সিলেক্ট করুন <span>*</span></label>
+                            <div class="product-select">
+                                <div class="product-option">
+                                    <input type="radio" name="product" id="autoBot" value="Auto Bot" data-price="300" required>
+                                    <label for="autoBot">
+                                        <div class="product-icon">🤖</div>
+                                        <div class="product-name">Auto Bot</div>
+                                        <div class="product-desc">Binary Auto Trading Bot</div>
+                                        <div class="product-price">৳300 <small>(50% Advance)</small></div>
+                                    </label>
+                                </div>
+                                <div class="product-option">
+                                    <input type="radio" name="product" id="ssAnalyzer" value="SS Analyzer" data-price="100">
+                                    <label for="ssAnalyzer">
+                                        <div class="product-icon">📊</div>
+                                        <div class="product-name">SS Analyzer</div>
+                                        <div class="product-desc">Screenshot Analyzer Tool</div>
+                                        <div class="product-price">৳100 <small>(50% Advance)</small></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="extraNote">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+                            <textarea id="extraNote" class="form-control" rows="3" placeholder="যেকোনো স্পেশাল রিকোয়েস্ট লিখুন..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tgUsername">আপনার Telegram Username <span>*</span></label>
+                            <input type="text" id="tgUsername" class="form-control" placeholder="@username (যেমন: @sakib123)" required>
+                            <small style="color: var(--text-dim); font-size: 0.85rem; margin-top: 4px; display: block;">
+                                অর্ডার কনফার্ম ও Approval Code পাঠানোর জন্য Telegram Username আবশ্যক
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="orderSubmitBtn">
+                            Submit Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPOSIT SECTION -->
+        <section id="deposit" class="section">
+            <div class="form-container">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h2>💰 Deposit / Advance Payment</h2>
+                        <p>বট নিতে হলে <strong style="color: var(--warning);">৫০% অ্যাডভান্স পেমেন্ট</strong> করতে হবে</p>
+                    </div>
+
+                    <div class="deposit-info">
+                        <h3>⚠️ গুরুত্বপূর্ণ নির্দেশনা</h3>
+                        <p>
+                            অর্ডার কনফার্ম করতে মোট মূল্যের অন্তত <strong style="color:#d4af37;">৫০% অ্যাডভান্স</strong> পাঠান। 
+                            <strong>bKash</strong> অথবা <strong>BEP-20 (USDT/BNB)</strong> দিয়ে পেমেন্ট করতে পারবেন। 
+                            পেমেন্টের পর নিচের ফর্ম পূরণ করে সাবমিট করুন — TrxID / TX Hash দিয়ে ভেরিফাই করা হবে।
+                        </p>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="payment-address">
+                            <div>
+                                <small style="color: var(--accent); display: block; margin-bottom: 4px; font-weight: 700;">📱 bKash Number:</small>
+                                <code id="bkashNumber">01303318871</code>
+                            </div>
+                            <button class="copy-btn" onclick="copyText('01303318871')">Copy</button>
+                        </div>
+                        <div class="payment-address">
+                            <div>
+                                <small style="color: var(--accent); display: block; margin-bottom: 4px; font-weight: 700;">🔗 BEP-20 Address (USDT / BNB):</small>
+                                <code id="bep20Address">0x785F13d2192363596542b808455b159BdcF2AD18</code>
+                            </div>
+                            <button class="copy-btn" onclick="copyText('0x785F13d2192363596542b808455b159BdcF2AD18')">Copy</button>
+                        </div>
+                    </div>
+
+                    <div id="depositStatusBox" style="margin-bottom: 1.5rem; text-align: center;"></div>
+
+                    <!-- Approval Code Box (shows when pending) -->
+                    <div id="approvalBox" style="display: none; margin-bottom: 1.8rem; background: rgba(255,170,0,0.08); border: 1px solid rgba(255,170,0,0.3); border-radius: 14px; padding: 1.3rem;">
+                        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--warning); font-size: 1.05rem; margin-bottom: 0.6rem;">🔑 অ্যাপ্রুভাল কোড দিন</h3>
+                        <p style="color: var(--text-dim); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5;">
+                            অ্যাডমিন টেলিগ্রামে পেমেন্ট চেক করে আপনাকে <strong>Approval Code</strong> দিবেন। 
+                            কোড দিলে আপনার ব্যালেন্সে টাকা যোগ হবে এবং অর্ডার করতে পারবেন।
+                        </p>
+                        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                            <input type="text" id="approvalCodeInput" class="form-control" placeholder="Approval Code লিখুন" style="flex: 1; min-width: 160px;">
+                            <button type="button" class="btn btn-primary" onclick="submitApprovalCode()" style="padding: 0.8rem 1.5rem;">Unlock Balance</button>
+                        </div>
+                    </div>
+
+                    <form id="depositForm">
+                        <div class="form-group">
+                            <label for="depMethod">পেমেন্ট মেথড <span>*</span></label>
+                            <select id="depMethod" class="form-control" required>
+                                <option value="">সিলেক্ট করুন</option>
+                                <option value="bKash">bKash</option>
+                                <option value="BEP-20">BEP-20 (USDT/BNB)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="depAmount">পাঠানো অ্যামাউন্ট <span>*</span></label>
+                            <input type="number" id="depAmount" class="form-control" placeholder="যেমন: 500 (bKash) বা 50 (USDT)" min="1" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="txHash">TX Hash / TrxID / Transaction ID <span>*</span></label>
+                            <input type="text" id="txHash" class="form-control" placeholder="bKash TrxID অথবা BEP-20 TX Hash" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fromAddress">From Number / Wallet Address <span>*</span></label>
+                            <input type="text" id="fromAddress" class="form-control" placeholder="যে নম্বর বা ওয়ালেট থেকে পাঠিয়েছেন" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="depTgUsername">আপনার Telegram Username <span>*</span></label>
+                            <input type="text" id="depTgUsername" class="form-control" placeholder="@username (যেমন: @sakib123)" required>
+                            <small style="color: var(--text-dim); font-size: 0.85rem; margin-top: 4px; display: block;">
+                                Approval Code পাঠানোর জন্য Telegram Username আবশ্যক
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="depNote">নোট (ঐচ্ছিক)</label>
+                            <input type="text" id="depNote" class="form-control" placeholder="যেকোনো অতিরিক্ত তথ্য">
+                        </div>
+
+                        <button type="submit" class="btn btn-success" style="width: 100%;" id="depositSubmitBtn">
+                            Submit Payment Proof
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 STC BOT SHOP • Custom Auto Bot & SS Analyzer Service</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">All rights reserved. High-risk trading tools — use responsibly.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ================== CONFIG ==================
+        const TELEGRAM_BOT_TOKEN = '9199022273:AAFsMYiFrstIEeBLEh7upYx8Hb5I4VdEw18';
+        const TELEGRAM_ADMIN_ID = '8628601100';
+        // ============================================
+
+        // Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.animationDuration = (10 + Math.random() * 10) + 's';
+                p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // Navigation
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.dataset.section === id);
+            });
+            updateOrderStatusUI();
+            updateDepositStatusUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Logo Link Preview (from Catbox URL)
+        document.getElementById('logoLink').addEventListener('input', function() {
+            const url = this.value.trim();
+            const box = document.getElementById('logoLinkPreview');
+            const img = document.getElementById('logoPreviewImg');
+            if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+                img.src = url;
+                img.onerror = function() { box.style.display = 'none'; };
+                img.onload = function() { box.style.display = 'block'; };
+            } else {
+                box.style.display = 'none';
+            }
+        });
+
+        // ========== BALANCE & DEPOSIT SYSTEM ==========
+        function getBalance() {
+            return parseFloat(localStorage.getItem('stc_balance') || '0');
+        }
+
+        function setBalance(amount) {
+            localStorage.setItem('stc_balance', amount.toString());
+            updateBalanceUI();
+        }
+
+        function addBalance(amount) {
+            const current = getBalance();
+            setBalance(current + parseFloat(amount));
+        }
+
+        function updateBalanceUI() {
+            const el = document.getElementById('balanceAmount');
+            if (el) {
+                const bal = getBalance();
+                el.textContent = '৳' + bal.toLocaleString('en-BD');
+            }
+        }
+
+        function getDepositStatus() {
+            const data = localStorage.getItem('bb_deposit');
+            return data ? JSON.parse(data) : null;
+        }
+
+        function setDepositStatus(data) {
+            localStorage.setItem('bb_deposit', JSON.stringify(data));
+        }
+
+        // Generate expected approval code from TX (last 6 chars uppercase)
+        function getExpectedApprovalCode(txHash) {
+            const clean = (txHash || '').replace(/[^a-zA-Z0-9]/g, '');
+            return clean.slice(-6).toUpperCase();
+        }
+
+        function updateDepositStatusUI() {
+            const box = document.getElementById('depositStatusBox');
+            const approvalBox = document.getElementById('approvalBox');
+            const status = getDepositStatus();
+
+            if (!status) {
+                box.innerHTML = `<span class="status-badge status-none">❌ কোনো পেমেন্ট পাওয়া যায়নি</span>`;
+                if (approvalBox) approvalBox.style.display = 'none';
+                return;
+            }
+
+            if (status.status === 'pending') {
+                box.innerHTML = `
+                    <span class="status-badge status-pending">⏳ Pending Verification</span>
+                    <p style="margin-top: 0.8rem; color: var(--text-dim); font-size: 0.95rem;">
+                        ${status.method || ''} • Amount: <strong>${status.amount}</strong><br>
+                        TX: <code style="font-size:0.8rem;">${status.txHash.substring(0,18)}...</code>
+                    </p>
+                `;
+                if (approvalBox) approvalBox.style.display = 'block';
+            } else if (status.status === 'approved') {
+                box.innerHTML = `
+                    <span class="status-badge status-approved">✅ Payment Approved</span>
+                    <p style="margin-top: 0.6rem; color: var(--success); font-size: 0.95rem;">
+                        Amount credited: <strong>${status.amount}</strong>
+                    </p>
+                `;
+                if (approvalBox) approvalBox.style.display = 'none';
+            }
+        }
+
+        // User enters Approval Code given by Admin
+        function submitApprovalCode() {
+            const input = document.getElementById('approvalCodeInput');
+            const code = (input.value || '').trim().toUpperCase();
+            const status = getDepositStatus();
+
+            if (!status || status.status !== 'pending') {
+                showToast('কোনো pending ডিপোজিট নেই', 'error');
+                return;
+            }
+
+            if (!code) {
+                showToast('Approval Code লিখুন', 'error');
+                return;
+            }
+
+            const expected = getExpectedApprovalCode(status.txHash);
+
+            // Accept either the auto code (last 6 of TX) OR the master admin code
+            const MASTER_CODE = 'STC2025';   // Admin can always use this
+
+            if (code === expected || code === MASTER_CODE) {
+                // Approve & credit balance
+                status.status = 'approved';
+                status.approvedAt = new Date().toISOString();
+                setDepositStatus(status);
+                addBalance(status.amount);
+
+                showToast('✅ অ্যাপ্রুভড! ব্যালেন্সে ৳' + status.amount + ' যোগ হয়েছে', 'success');
+                updateDepositStatusUI();
+                updateOrderStatusUI();
+                input.value = '';
+            } else {
+                showToast('ভুল Approval Code! অ্যাডমিনের দেওয়া কোড দিন।', 'error');
+            }
+        }
+
+        function updateOrderStatusUI() {
+            const status = getDepositStatus();
+            const balance = getBalance();
+            const box = document.getElementById('orderStatus');
+
+            if (balance > 0) {
+                box.style.display = 'block';
+                box.innerHTML = `
+                    <span class="status-badge status-approved">✅ Balance Available: ৳${balance.toLocaleString('en-BD')}</span>
+                    <p style="margin-top: 0.6rem; color: var(--text-dim); font-size: 0.95rem;">আপনি এখন অর্ডার সাবমিট করতে পারবেন।</p>
+                `;
+            } else if (status && status.status === 'pending') {
+                box.style.display = 'block';
+                box.innerHTML = `
+                    <span class="status-badge status-pending">⏳ Deposit Pending Verification</span>
+                    <p style="margin-top: 0.8rem; color: var(--text-dim); font-size: 0.95rem;">
+                        অ্যাডমিন অ্যাপ্রুভাল কোড দিলে আপনার ব্যালেন্স আনলক হবে। Deposit সেকশনে কোড দিন।
+                    </p>
+                    <button class="btn btn-accent" style="margin-top: 1rem;" onclick="showSection('deposit')">Approval Code দিন</button>
+                `;
+            } else {
+                box.style.display = 'block';
+                box.innerHTML = `
+                    <p style="color: var(--warning); font-weight: 600; margin-bottom: 0.5rem;">⚠️ অ্যাডভান্স পেমেন্ট প্রয়োজন</p>
+                    <p style="color: var(--text-dim); font-size: 1rem;">বট অর্ডার করতে হলে প্রথমে ৫০% অ্যাডভান্স ডিপোজিট করে অ্যাপ্রুভাল নিতে হবে।</p>
+                    <button class="btn btn-accent" style="margin-top: 1rem;" onclick="showSection('deposit')">Deposit Section এ যান</button>
+                `;
+            }
+        }
+
+        // Copy Text
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('কপি হয়েছে!', 'success');
+            }).catch(() => {
+                showToast('কপি করতে ব্যর্থ', 'error');
+            });
+        }
+
+        // Toast
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 6000);
+        }
+
+        // Send to Telegram (with CORS fallback + Approve/Reject buttons)
+        async function sendToTelegram(message, orderId = null) {
+            const payload = {
+                chat_id: TELEGRAM_ADMIN_ID,
+                text: message,
+                parse_mode: 'HTML',
+                reply_markup: {
+                    inline_keyboard: [[
+                        { text: '✅ Approve', callback_data: 'approve_' + (orderId || Date.now()) },
+                        { text: '❌ Reject', callback_data: 'reject_' + (orderId || Date.now()) }
+                    ]]
+                }
+            };
+
+            const endpoints = [
+                `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+                // CORS proxy fallback (browser block করার জন্য)
+                `https://corsproxy.io/?${encodeURIComponent('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage')}`
+            ];
+
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data.ok) {
+                        return { ok: true };
+                    }
+                    // Real Telegram error
+                    return { ok: false, error: data.description || 'Unknown error' };
+                } catch (err) {
+                    console.warn('Endpoint failed:', url, err.message);
+                    // try next endpoint
+                }
+            }
+            return { ok: false, error: 'Network / CORS error. Bot-এ /start দিন এবং আবার চেষ্টা করুন।' };
+        }
+
+        // Deposit Form Submit
+        document.getElementById('depositForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('depositSubmitBtn');
+            const method = document.getElementById('depMethod').value;
+            const amount = document.getElementById('depAmount').value;
+            const txHash = document.getElementById('txHash').value.trim();
+            const fromAddress = document.getElementById('fromAddress').value.trim();
+            const tgUser = document.getElementById('depTgUsername').value.trim();
+            const note = document.getElementById('depNote').value.trim();
+
+            if (!method || !amount || !txHash || !fromAddress || !tgUser) {
+                showToast('সবগুলো আবশ্যক ফিল্ড পূরণ করুন', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Sending...';
+
+            const autoCode = getExpectedApprovalCode(txHash);
+            const msg = `
+🔔 <b>New Deposit Proof — STC BOT SHOP</b>
+
+👤 <b>Telegram:</b> ${tgUser.startsWith('@') ? tgUser : '@' + tgUser}
+💳 <b>Method:</b> ${method}
+💰 <b>Amount:</b> ${amount}
+🔗 <b>TX / TrxID:</b>
+<code>${txHash}</code>
+📤 <b>From:</b>
+<code>${fromAddress}</code>
+${note ? `📝 <b>Note:</b> ${note}` : ''}
+
+🔑 <b>Approval Code for User:</b> <code>${autoCode}</code>
+(অথবা মাস্টার কোড: <code>STC2025</code>)
+
+⏰ Time: ${new Date().toLocaleString('en-BD', { timeZone: 'Asia/Dhaka' })}
+
+👉 পেমেন্ট ঠিক থাকলে উপরের Code টা ইউজারের Telegram (${tgUser}) এ পাঠিয়ে দিন।
+            `.trim();
+
+            const result = await sendToTelegram(msg, 'dep_' + Date.now());
+
+            if (result.ok) {
+                setDepositStatus({
+                    method: method,
+                    amount: amount,
+                    txHash: txHash,
+                    fromAddress: fromAddress,
+                    tgUsername: tgUser,
+                    note: note,
+                    status: 'pending',
+                    time: new Date().toISOString()
+                });
+                showToast('পেমেন্ট প্রুফ সফলভাবে পাঠানো হয়েছে! অ্যাডমিন চেক করবেন।', 'success');
+                updateDepositStatusUI();
+                this.reset();
+            } else {
+                showToast('টেলিগ্রাম এরর: ' + (result.error || 'আবার চেষ্টা করুন'), 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = 'Submit Payment Proof';
+        });
+
+        // Product prices (50% advance)
+        const PRODUCT_PRICES = {
+            'Auto Bot': 300,
+            'SS Analyzer': 100
+        };
+
+        // Order Form Submit
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const balance = getBalance();
+
+            const name = document.getElementById('userName').value.trim();
+            const productRadio = document.querySelector('input[name="product"]:checked');
+            const product = productRadio?.value;
+            const note = document.getElementById('extraNote').value.trim();
+            const tgUsername = document.getElementById('tgUsername').value.trim();
+            const logoLink = document.getElementById('logoLink').value.trim();
+
+            if (!name || !product) {
+                showToast('নাম এবং প্রোডাক্ট সিলেক্ট করুন', 'error');
+                return;
+            }
+            if (!tgUsername) {
+                showToast('Telegram Username দিতে হবে', 'error');
+                return;
+            }
+            if (!logoLink) {
+                showToast('লোগো/ছবির লিংক দিতে হবে (Catbox থেকে)', 'error');
+                return;
+            }
+
+            const price = PRODUCT_PRICES[product] || parseInt(productRadio?.dataset?.price || '0');
+
+            // Must have enough balance
+            if (balance < price) {
+                showToast(`পর্যাপ্ত ব্যালেন্স নেই! প্রয়োজন ৳${price}, আছে ৳${balance}। ডিপোজিট করুন।`, 'error');
+                showSection('deposit');
+                return;
+            }
+
+            const btn = document.getElementById('orderSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Submitting...';
+
+            const dep = getDepositStatus();
+            const tgDisplay = tgUsername.startsWith('@') ? tgUsername : '@' + tgUsername;
+            const newBalance = balance - price;
+
+            const msg = `
+🚀 <b>New Custom Order — STC BOT SHOP</b>
+
+👤 <b>Name / Brand:</b> ${name}
+📱 <b>Telegram:</b> ${tgDisplay}
+📦 <b>Product:</b> ${product}
+💵 <b>Price (50% Advance):</b> ৳${price}
+🖼 <b>Logo / Image Link:</b>
+${logoLink}
+${note ? `📝 <b>Extra Note:</b> ${note}` : ''}
+
+💰 <b>Balance Before:</b> ৳${balance}
+💰 <b>Balance After:</b> ৳${newBalance}
+💳 <b>Linked Deposit:</b>
+• Method: ${dep ? (dep.method || 'N/A') : 'N/A'}
+• Amount: ${dep ? dep.amount : 'N/A'}
+• TX: <code>${dep ? dep.txHash : 'N/A'}</code>
+
+⏰ Time: ${new Date().toLocaleString('en-BD', { timeZone: 'Asia/Dhaka' })}
+
+👉 ইউজার: ${tgDisplay}
+অর্ডার প্রসেস করুন। বাকি ৫০% পরে নেবেন।
+            `.trim();
+
+            const result = await sendToTelegram(msg, 'order_' + Date.now());
+
+            if (result.ok) {
+                // Deduct balance only after successful Telegram send
+                setBalance(newBalance);
+                showToast(`অর্ডার সফল! ৳${price} কেটে নেওয়া হয়েছে। নতুন Balance: ৳${newBalance}`, 'success');
+                this.reset();
+                // Hide logo preview
+                const prevBox = document.getElementById('logoLinkPreview');
+                if (prevBox) prevBox.style.display = 'none';
+                updateOrderStatusUI();
+            } else {
+                showToast('টেলিগ্রাম এরর: ' + (result.error || 'আবার চেষ্টা করুন'), 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = 'Submit Order';
+        });
+
+        // Init
+        updateBalanceUI();
+        updateDepositStatusUI();
+        updateOrderStatusUI();
+    </script>
+</body>
+</html>
